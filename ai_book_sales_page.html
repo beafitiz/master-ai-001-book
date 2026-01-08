@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mastering AI in 30 Days by Iheanyi Uko</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #1a1a1a;
+            background: #fff;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #7c3aed 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(249, 115, 22, 0.2), transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(59, 130, 246, 0.2), transparent 50%);
+            pointer-events: none;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            line-height: 1.1;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero .subheadline {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            opacity: 0.95;
+            font-weight: 500;
+        }
+
+        .hero .byline {
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+            opacity: 0.85;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #f97316 0%, #dc2626 100%);
+            color: white;
+            padding: 20px 50px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(249, 115, 22, 0.4);
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(249, 115, 22, 0.6);
+        }
+
+        .problem-section {
+            background: #fef3c7;
+            padding: 60px 20px;
+            border-top: 4px solid #f59e0b;
+        }
+
+        .problem-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            color: #92400e;
+            text-align: center;
+        }
+
+        .problem-list {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.2rem;
+            color: #78350f;
+        }
+
+        .problem-list p {
+            margin-bottom: 20px;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .problem-list p::before {
+            content: '✗';
+            position: absolute;
+            left: 0;
+            color: #dc2626;
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+
+        .solution-section {
+            padding: 80px 20px;
+            background: white;
+        }
+
+        .solution-section h2 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            text-align: center;
+            color: #1e3a8a;
+        }
+
+        .solution-section .intro {
+            font-size: 1.3rem;
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto 60px;
+            color: #4b5563;
+            line-height: 1.8;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .benefit-card {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            padding: 35px;
+            border-radius: 15px;
+            border-left: 5px solid #3b82f6;
+            transition: transform 0.3s ease;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .benefit-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #1e40af;
+        }
+
+        .benefit-card p {
+            color: #475569;
+            line-height: 1.7;
+        }
+
+        .what-you-get {
+            background: #0f172a;
+            color: white;
+            padding: 80px 20px;
+        }
+
+        .what-you-get h2 {
+            font-size: 2.8rem;
+            margin-bottom: 50px;
+            text-align: center;
+        }
+
+        .features-list {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .feature-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            border-left: 4px solid #f97316;
+            backdrop-filter: blur(10px);
+        }
+
+        .feature-item h3 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: #fbbf24;
+        }
+
+        .feature-item p {
+            opacity: 0.9;
+            line-height: 1.7;
+        }
+
+        .who-for {
+            padding: 80px 20px;
+            background: linear-gradient(135deg, #fdf4ff 0%, #f3e8ff 100%);
+        }
+
+        .who-for h2 {
+            font-size: 2.8rem;
+            margin-bottom: 50px;
+            text-align: center;
+            color: #6b21a8;
+        }
+
+        .audience-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .audience-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(107, 33, 168, 0.1);
+            border: 2px solid #e9d5ff;
+        }
+
+        .audience-card .icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .audience-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: #7c3aed;
+        }
+
+        .results-section {
+            padding: 80px 20px;
+            background: white;
+            text-align: center;
+        }
+
+        .results-section h2 {
+            font-size: 2.8rem;
+            margin-bottom: 30px;
+            color: #1e3a8a;
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+            max-width: 1000px;
+            margin: 50px auto;
+        }
+
+        .result-box {
+            padding: 30px;
+            background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
+            border-radius: 15px;
+            border: 2px solid #22c55e;
+        }
+
+        .result-box .number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #15803d;
+            margin-bottom: 10px;
+        }
+
+        .result-box p {
+            font-size: 1.1rem;
+            color: #166534;
+            font-weight: 600;
+        }
+
+        .guarantee {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            padding: 60px 20px;
+            text-align: center;
+            border-top: 4px solid #f59e0b;
+            border-bottom: 4px solid #f59e0b;
+        }
+
+        .guarantee h2 {
+            font-size: 2.5rem;
+            margin-bottom: 25px;
+            color: #92400e;
+        }
+
+        .guarantee p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto;
+            color: #78350f;
+            line-height: 1.8;
+        }
+
+        .final-cta {
+            padding: 100px 20px;
+            background: linear-gradient(135deg, #1e3a8a 0%, #7c3aed 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .final-cta h2 {
+            font-size: 3rem;
+            margin-bottom: 30px;
+        }
+
+        .final-cta p {
+            font-size: 1.4rem;
+            margin-bottom: 40px;
+            opacity: 0.95;
+        }
+
+        .price {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+
+            .hero .subheadline {
+                font-size: 1.2rem;
+            }
+
+            .cta-button {
+                padding: 18px 40px;
+                font-size: 1.1rem;
+            }
+
+            .problem-section h2,
+            .solution-section h2,
+            .what-you-get h2,
+            .who-for h2,
+            .results-section h2 {
+                font-size: 2rem;
+            }
+
+            .benefits-grid,
+            .audience-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <section class="hero">
+        <div class="container">
+            <h1>Stop Getting Generic AI Outputs.<br>Start Getting Results.</h1>
+            <p class="subheadline">The 30-Day Roadmap to Mastering AI That Actually Works</p>
+            <p class="byline">By Iheanyi Uko • Hands-On Tech Founder & Builder</p>
+            <a href="https://paystack.shop/pay/master-ai-in-30-days" class="cta-button">Get Instant Access Now</a>
+        </div>
+    </section>
+
+    <section class="problem-section">
+        <div class="container">
+            <h2>You're Already Using AI... But Are You Really Getting Ahead?</h2>
+            <div class="problem-list">
+                <p>You ask ChatGPT to write something, and it sounds like every other ChatGPT output on the internet</p>
+                <p>You spend more time fixing AI mistakes than you saved by using it in the first place</p>
+                <p>You're never sure if what AI tells you is accurate, so you can't actually trust it for real work</p>
+                <p>Your prompts work once, then fail mysteriously the next time you try the same thing</p>
+                <p>Everyone's talking about "AI productivity," but your results are... underwhelming</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="solution-section">
+        <div class="container">
+            <h2>Here's The Truth Most People Miss</h2>
+            <p class="intro">
+                <strong>AI isn't magic. It's a skill.</strong> And like any skill, you need a system—frameworks, 
+                daily practice, and battle-tested patterns—to get consistently great results. That's exactly 
+                what <em>Mastering AI in 30 Days</em> gives you: a concrete, week-by-week plan that transforms 
+                you from someone who "uses ChatGPT sometimes" to someone who produces work that's sharp, 
+                reliable, and unmistakably yours.
+            </p>
+
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <h3>🎯 No Fluff, Just Systems</h3>
+                    <p>Daily exercises, copy-paste templates, and two prompting frameworks (AIM and MAP) you'll use every single day.</p>
+                </div>
+                <div class="benefit-card">
+                    <h3>🔍 Verify Everything</h3>
+                    <p>A 5-step verification checklist so you can trust your outputs and catch hallucinations before they embarrass you.</p>
+                </div>
+                <div class="benefit-card">
+                    <h3>✨ Add Your Voice</h3>
+                    <p>The OCEAN framework makes AI outputs sound like you, not like every other AI-generated content online.</p>
+                </div>
+                <div class="benefit-card">
+                    <h3>⚡ Get Results Fast</h3>
+                    <p>Includes a 7-day sprint with ready-made prompts for resumes, research synthesis, and troubleshooting.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="what-you-get">
+        <div class="container">
+            <h2>What's Inside the Book</h2>
+            <div class="features-list">
+                <div class="feature-item">
+                    <h3>📅 30-Day Structured Roadmap</h3>
+                    <p>Four weeks broken into daily exercises. Build real skill through focused, deliberate practice—not vague theory.</p>
+                </div>
+                <div class="feature-item">
+                    <h3>🧠 Two Core Prompting Frameworks</h3>
+                    <p><strong>AIM</strong> (Action, Input, Modifier) and <strong>MAP</strong> (Model, Action, Parameters) with ready-to-copy templates you'll use every day.</p>
+                </div>
+                <div class="feature-item">
+                    <h3>🔄 Three High-Leverage Iteration Patterns</h3>
+                    <p>Chain-of-thought, verifier prompts, and refinement loops to debug poor outputs and get 5–10× better results.</p>
+                </div>
+                <div class="feature-item">
+                    <h3>✅ Five-Step Verification Checklist</h3>
+                    <p>Separate signal from hallucination. Produce defensible, reliable outputs you can actually use in real work.</p>
+                </div>
+                <div class="feature-item">
+                    <h3>🎨 The OCEAN Framework</h3>
+                    <p>Add taste, personality, and originality to AI outputs so they sound like you, not a robot.</p>
+                </div>
+                <div class="feature-item">
+                    <h3>📋 Ready-Made Prompts & Examples</h3>
+                    <p>Real-world templates for resume edits, research synthesis, troubleshooting, product specs, and hiring.</p>
+                </div>
+                <div class="feature-item">
+                    <h3>⚡ 7-Day Results Sprint</h3>
+                    <p>Get immediate wins with a fast-track week designed to show measurable improvements in your work.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="who-for">
+        <div class="container">
+            <h2>Who This Book Is For</h2>
+            <div class="audience-grid">
+                <div class="audience-card">
+                    <div class="icon">💼</div>
+                    <h3>Busy Professionals</h3>
+                    <p>Want practical AI skills that increase productivity, not vague theory</p>
+                </div>
+                <div class="audience-card">
+                    <div class="icon">✍️</div>
+                    <h3>Creators & Marketers</h3>
+                    <p>Need better, less generic content that stands out from AI slop</p>
+                </div>
+                <div class="audience-card">
+                    <div class="icon">👨‍💻</div>
+                    <h3>Developers & Builders</h3>
+                    <p>Want reliable prompts, verification patterns, and workflow templates</p>
+                </div>
+                <div class="audience-card">
+                    <div class="icon">🚀</div>
+                    <h3>Anyone Ready to Level Up</h3>
+                    <p>Stop treating AI like a vending machine, start using it as a sparring partner</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="results-section">
+        <div class="container">
+            <h2>What You'll Be Able to Do After 30 Days</h2>
+            <div class="results-grid">
+                <div class="result-box">
+                    <div class="number">5–10×</div>
+                    <p>Better AI Outputs</p>
+                </div>
+                <div class="result-box">
+                    <div class="number">100%</div>
+                    <p>Reproducible Workflows</p>
+                </div>
+                <div class="result-box">
+                    <div class="number">Zero</div>
+                    <p>Embarrassing Hallucinations</p>
+                </div>
+                <div class="result-box">
+                    <div class="number">∞</div>
+                    <p>Original Voice</p>
+                </div>
+            </div>
+            <p style="font-size: 1.2rem; margin-top: 40px; color: #475569;">
+                Build reproducible AI workflows for research, writing, product specs, and hiring. 
+                Verify claims reliably. Make AI outputs sound aligned to YOUR voice.
+            </p>
+        </div>
+    </section>
+
+    <section class="guarantee">
+        <div class="container">
+            <h2>🎯 The 30-Day Promise</h2>
+            <p>
+                <strong>Follow the exercises and templates for 30 days, and you WILL see measurable 
+                improvement in how useful AI is for your work.</strong> Save your best prompts, iterate 
+                on them, and make the system your creative partner. This isn't theory—it's a proven 
+                system from a hands-on builder who ships real products.
+            </p>
+        </div>
+    </section>
+
+    <section class="final-cta" id="buy">
+        <div class="container">
+            <h2>Ready to Master AI in 30 Days?</h2>
+            <p>Get instant access to the complete PDF ebook with all templates, frameworks, and exercises.</p>
+            <div class="price">$49</div>
+            <a href="https://paystack.shop/pay/master-ai-in-30-days" class="cta-button">Get Instant Access Now</a>
+            <p style="margin-top: 30px; opacity: 0.9; font-size: 1.1rem;">
+                PDF ebook • Copy-paste templates included • Lifetime access
+            </p>
+        </div>
+    </section>
+</body>
+</html>
